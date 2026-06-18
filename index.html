@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>N2 刷题 · JLPT</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="brand">N2<span>刷题</span></div>
+    <nav>
+      <button class="nav-btn active" data-screen="home">刷题</button>
+      <button class="nav-btn" data-screen="plan">计划</button>
+      <button class="nav-btn" data-screen="wrong">错题本</button>
+      <button class="nav-btn" data-screen="study">学习</button>
+      <button class="nav-btn" data-screen="stats">统计</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 首页 -->
+    <section id="home" class="screen active">
+      <div class="hero">
+        <h1>JLPT N2 刷题</h1>
+        <p class="sub">智能选题，不重复刷同一批题 · 文字语汇 / 文法 / 读解</p>
+        <div class="home-stats">
+          <span>题库 <b id="homePoolCount">0</b> 题</span>
+          <span>已练 <b id="homeSeen">0</b></span>
+          <span>错题 <b id="homeWrong">0</b></span>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <label>每次题数：</label>
+        <select id="countSel">
+          <option value="5">5 题</option>
+          <option value="10">10 题</option>
+          <option value="15">15 题</option>
+          <option value="20">20 题</option>
+        </select>
+      </div>
+
+      <div class="cards">
+        <button class="modecard all" data-start="all"><div class="mc-ico">🎯</div><div class="mc-t">综合练习</div><div class="mc-d">三大类混合出题</div></button>
+        <button class="modecard" data-start="vocab"><div class="mc-ico">📝</div><div class="mc-t">文字・語彙</div><div class="mc-d">汉字读音 / 词汇</div></button>
+        <button class="modecard" data-start="grammar"><div class="mc-ico">🔧</div><div class="mc-t">文法</div><div class="mc-d">语法形式 / 敬语</div></button>
+        <button class="modecard ordermode" data-start="order"><div class="mc-ico">🧩</div><div class="mc-t">文の組み立て（排序）</div><div class="mc-d">把片段排成正确语序</div></button>
+        <button class="modecard" data-start="reading"><div class="mc-ico">📖</div><div class="mc-t">読解</div><div class="mc-d">短文阅读理解</div></button>
+        <button class="modecard listenmode" data-start="listening"><div class="mc-ico">🎧</div><div class="mc-t">聴解（听力）</div><div class="mc-d">课题理解 / 即时应答 · 语音朗读</div></button>
+        <button class="modecard wrongmode" data-start="wrong"><div class="mc-ico">🔁</div><div class="mc-t">错题重练</div><div class="mc-d">专攻做错的题</div></button>
+      </div>
+      <p class="audio-note">🎧 听力使用浏览器语音朗读，建议用 <b>Safari / Chrome</b>，并确保系统已安装日语语音（macOS 自带「Kyoko」）。</p>
+    </section>
+
+    <!-- 测验 -->
+    <section id="quiz" class="screen">
+      <div class="quiz-top">
+        <button id="quitBtn" class="ghost">✕ 退出</button>
+        <span id="quizProgress">第 1 题</span>
+        <span id="quizTag" class="qtag"></span>
+      </div>
+      <div class="barwrap"><div id="quizBar" class="bar"></div></div>
+      <div id="quizPassage" class="passage"></div>
+      <div id="quizQuestion" class="question"></div>
+      <div id="quizOptions" class="options"></div>
+      <div id="quizExp" class="exp"></div>
+      <button id="nextBtn" class="primary" style="display:none">下一题 →</button>
+    </section>
+
+    <!-- 结果 -->
+    <section id="result" class="screen">
+      <div id="resultBody"></div>
+      <div class="result-actions">
+        <button id="againBtn" class="primary">再来一组</button>
+        <button id="homeBtn" class="ghost">回首页</button>
+      </div>
+    </section>
+
+    <!-- 学习计划 -->
+    <section id="plan" class="screen">
+      <div id="planBody"></div>
+    </section>
+
+    <!-- 错题本 -->
+    <section id="wrong" class="screen">
+      <h2>错题本 <span class="badge" id="wrongCount">0</span></h2>
+      <p class="hint">答对错题模式中的题目即自动标记“已掌握”，也可手动标记。</p>
+      <div id="wrongList"></div>
+    </section>
+
+    <!-- 学习 -->
+    <section id="study" class="screen">
+      <h2>高频语法 · 词汇</h2>
+      <div class="subtabs">
+        <button id="st-grammar" class="subtab active">高频语法</button>
+        <button id="st-vocab" class="subtab">高频词汇</button>
+      </div>
+      <div id="studyBody"></div>
+    </section>
+
+    <!-- 统计 -->
+    <section id="stats" class="screen">
+      <h2>学习统计</h2>
+      <div id="statsBody"></div>
+    </section>
+  </main>
+
+  <footer>题库可扩展 · 编辑 <code>data.js</code> 即可添加新题</footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
