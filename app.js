@@ -25,13 +25,15 @@ function buildPool() {
     typeof TRICKY_QUESTIONS !== "undefined" ? TRICKY_QUESTIONS : [],
     typeof EXTRA_QUESTIONS !== "undefined" ? EXTRA_QUESTIONS : [],
     typeof HARD_QUESTIONS !== "undefined" ? HARD_QUESTIONS : [],
+    typeof EXPERT_QUESTIONS !== "undefined" ? EXPERT_QUESTIONS : [],
     typeof LISTENING !== "undefined" ? LISTENING : []
   );
 
   // 排序题：合成 q（题面框架）便于结果/错题本通用显示
   [].concat(
     typeof ORDER !== "undefined" ? ORDER : [],
-    typeof HARD_ORDER !== "undefined" ? HARD_ORDER : []
+    typeof HARD_ORDER !== "undefined" ? HARD_ORDER : [],
+    typeof EXPERT_ORDER !== "undefined" ? EXPERT_ORDER : []
   ).forEach(o => {
     pool.push({ ...o, q: o.q || ((o.before || "") + "　＿＿＿＿　" + (o.after || "")) });
   });
